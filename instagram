@@ -1,0 +1,21 @@
+openapp(){
+	/mnt/c/platformtools/adb.exe shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1
+	return 1;
+}
+
+appFocusVerify(){
+	if /mnt/c/platformtools/adb.exe shell dumpsys window | grep mCurrentFocus | grep -o "com.instagram.android" | grep -q "com.instagram.android" ; then
+	return 1
+	else return 0; 
+	fi
+}
+echo "Input home page swipe.."
+ /mnt/c/platformtools/adb.exe shell input swipe 500 800 200 800 250;
+ sleep 0.2;
+ echo "Opening instagram"
+/mnt/c/platformtools/adb.exe shell input tap 80 1200;
+sleep 0.2;
+sleep 9
+ /mnt/c/platformtools/adb.exe shell dumpsys window | grep mCurrentFocus | grep -o "com.instagram.android"  > /mnt/c/users/au/desktop/android/dumpsys.txt 
+
+
